@@ -14,7 +14,7 @@ void main(){
     // Dados de cadastro
     try {
         System.out.println("Insira o seu nome: ");
-        cont1.nomeC = cont1.ValidaNome(entradaUsuario.next());
+        //cont1.nomeC = cont1.ValidaNome(entradaUsuario.next());
     }catch(Exception e) {
         System.out.println("nome inválido !!");
     }

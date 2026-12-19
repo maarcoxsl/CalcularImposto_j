@@ -1,28 +1,44 @@
+import java.awt.*;
+import java.util.ArrayList;
+
 public class ReceitaFictia {
-        // rendimentos
-        // previdencia
-        // insencao
-        // pagador
-       // public String nomeC;
-        public int regiaoC;
-        private double salarioMensal;
-        private double salarioAnual;
+       // private List<String> contribuintes; // por enquanto é uma lista de String e pode mudar futuramente
+        private double taxaImposto;
         public double totalPagar;
+        private String metodoPagamento;
+        private String doacaoPagamento;
+        private double descontoImposto;
         // public int dependentes;
 
 
-        public double SetSalarioM(double salarioM) {
-               this.salarioMensal = salarioM;
-               return salarioMensal;
+        public double ValidaTaxaImposto(){
+            if(taxaImposto<0){
+                throw  new IllegalArgumentException("Taxa de Imposto Invalido");
+            }
+            return taxaImposto;
         }
 
-        public int ValidarRegiao(int regiao){
-           regiaoC = regiao;
-           if(regiaoC <= 0 || regiaoC > 4) {
-               throw new IllegalArgumentException("Regiao Invalida. Tente novamente");
+       public void totalPagar(){
+            if(totalPagar< 0){
+                throw  new IllegalArgumentException("Total Pagar Invalido. Valor não pode ser menor do que zero");
+            }
+       }
+       public void metodoPagamento(){
+            if(metodoPagamento.isEmpty()){
+                throw  new IllegalArgumentException("Metodo de Pagamento Invalido.Não pode ser vazio. Digite alguma coisa");
            }
-        return regiaoC;
-        }
+       }
+
+       public void doacaoPagamento(){
+            if(doacaoPagamento.isEmpty()){
+                throw  new IllegalArgumentException("Não pode ser vazio. Digite alguma coisa");
+            }
+       }
+       public void descontoImposto(){
+            if(descontoImposto<0){
+                throw new IllegalArgumentException("Valor nao pode ser menor ou igual a zero");
+            }
+       }
 
         public double GetSalarioM() {
             return salarioMensal;

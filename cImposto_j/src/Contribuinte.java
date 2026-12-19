@@ -1,45 +1,47 @@
 public class Contribuinte extends  ReceitaFictia {
-    public String nomeC;
-    public int idadeC;
-    public int regiaoC;
-    public boolean dependentesC;
-    //  public double salarioM;
-    //  public double salarioA (consequencia do salario mensal)
+    private String nomeC;
+    private int idadeC;
+    private String cpf;
+    private String regiaoC;
+    private double salarioM; // M = mensal
+    private double salarioA; // A = anual
 
 
-
-    public String ValidaNome(String nomeCorreto){
-        nomeC = nomeCorreto;
-        if(nomeC.length() < 3){
-            throw new IllegalArgumentException("Tentativa de nome invalido !!!");
+    public Contribuinte(String nomeC, String cpf, String regiao, double salarioM, double salarioA) {
+        this.nomeC = nomeC;
+        this.cpf = cpf;
+        this.regiaoC = regiao;
+        this.salarioM = salarioM;
+        this.salarioA = salarioA;
+    }
+    public String NomeValido(){
+        if(nomeC ==null || nomeC.isEmpty()){
+            throw  new IllegalArgumentException("O nome do fictio deve ser informado");
         }
         return nomeC;
     }
-
-    public int ValidarIdade(int idade){
-        idadeC = idade;
+    public int ValidarIdade(){
         if(idadeC < 18 || idadeC > 99) {
             throw new IllegalArgumentException("Idade Invalida. Tente novamente");
         }
         return idadeC;
     }
 
-    public boolean Dependentes(boolean dependentes){
-        dependentesC = dependentes;
-
-        if(dependentes == 0 ) return false;
-        return  true;
+    public String Regiao(){
+        if(regiaoC==null || regiaoC.isEmpty()){
+            throw new IllegalArgumentException("é nescessário digitar uma região valida !!");
+        }
+        return regiaoC;
     }
 
-   void InfoUsuario(){
-       System.out.println("===== Informações do contribuinte =====");
-       System.out.println("Nome: "+  nomeC);
-       System.out.println("Idade: "+ idadeC);
-       System.out.println("Regiao: "+ regiaoC);
-       System.out.println("DescricaoContribuite: ");
-      // System.out.println("Salario mensal: " +  salarioMensal );
-       //System.out.println("Salario anual: " +  salarioAnual );
-   }
+    public String cpf(){
+         if(cpf==null || cpf.isEmpty()){
+             throw  new RuntimeException("CPF Invalido. Tente novamente");
+         }
+        return cpf;
+    }
+
+
 
 
 }
