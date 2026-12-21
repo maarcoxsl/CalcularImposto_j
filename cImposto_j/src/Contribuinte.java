@@ -1,9 +1,9 @@
-public class Contribuinte extends  ReceitaFictia {
-    private String nomeC;
+public class Contribuinte {
+    private final String  nomeC;
     private int idadeC;
-    private String cpf;
-    private String regiaoC;
-    private double salarioM; // M = mensal
+    private final  String cpf;
+    private final String regiaoC;
+    private final double salarioM; // M = mensal
     private double salarioA; // A = anual
 
 
@@ -41,7 +41,9 @@ public class Contribuinte extends  ReceitaFictia {
         return cpf;
     }
 
-
-
+    public double rRalarioA(){
+        salarioA = salarioM * 12;
+        return salarioA;
+    }
 
 }

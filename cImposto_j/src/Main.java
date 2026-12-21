@@ -1,11 +1,6 @@
-// Implementações a fazer
-// area de login
-// Melhora de calcular o imposto
-// Possivel mudança no que faz a classe receita ficticia
-// Mudança de como faz para se aplicar a regiao
-// area reservada somente ao usuario
-// banco de dados com Arquivos
-// Regras de negocio (Feitas - incluindo cadastro e região)
+import java.util.Scanner;
+
+class Main {
 void main(){
     ReceitaFictia v1 = new ReceitaFictia();
     Contribuinte cont1 = new Contribuinte();
